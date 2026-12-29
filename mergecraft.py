@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 import comparison
+import dashboard
 import scout
 
 ROOT = Path(__file__).resolve().parent
@@ -85,10 +86,11 @@ def check(base, notes):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--version", action="version", version="Mergecraft 2.0.0-preview.1")
+    parser.add_argument("--version", action="version", version="Mergecraft 2.0.0")
     sub = parser.add_subparsers(dest="action", required=True)
     scout.register(sub)
     comparison.register(sub)
+    dashboard.register(sub)
     setup = sub.add_parser("install", help="Preview or install the agent guides")
     setup.add_argument("agent", choices=TARGETS)
     setup.add_argument("--project", required=True)

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-{{digest}}'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Mergecraft · Pull requests</title>
+<style>{{style}}</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+      <path d="M7 23h18M7 23c6 0 2-14 9-14s3 14 9 14" stroke="currentColor" fill="none" stroke-width="2.3"/>
+      <g fill="#ffb57d" stroke="currentColor" stroke-width="2.2">
+        <circle cx="7" cy="23" r="2.6"/><circle cx="16" cy="9" r="2.6"/><circle cx="25" cy="23" r="2.6"/>
+      </g></svg>Mergecraft</div>
+    <div class="meta"><span class="offline">Local only</span><span id="mode"></span>
+      <button class="icon" id="theme" aria-label="Switch to light theme" title="Toggle theme"></button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="heading">
+    <div><h1>Pull requests</h1><p id="subtitle"></p></div>
+    <button id="changes" aria-pressed="false" hidden></button>
+  </div>
+  <nav id="categories" aria-label="Filter by status"></nav>
+  <div class="layout">
+    <section class="queue panel" aria-label="Pull request queue">
+      <div class="tools">
+        <label id="searchbar"><span id="lens"></span>
+          <input type="search" id="search" placeholder="Search pull requests" aria-label="Search pull requests" autocomplete="off" spellcheck="false">
+          <kbd>/</kbd>
+        </label>
+        <select id="projects" aria-label="Filter by project"><option value="">All projects</option></select>
+      </div>
+      <div class="columns labels" aria-hidden="true"><span>Pull request</span><span>Status</span><span>Checks</span><span></span></div>
+      <div id="rows"></div>
+      <div class="bottom">
+        <span id="shown" role="status"></span>
+        <button id="reset" hidden>Clear filters</button>
+        <button id="more" hidden>Show more</button>
+      </div>
+    </section>
+    <aside id="insights" aria-label="Insights"></aside>
+  </div>
+  <footer><span>Mergecraft 2.0</span><span id="privacy"></span></footer>
+</main>
+<dialog id="detail" aria-labelledby="dialog-title">
+  <form method="dialog"><button class="icon" id="close" aria-label="Close dialog" autofocus></button></form>
+  <div id="content"></div>
+</dialog>
+<noscript>Enable JavaScript locally to view the dashboard.</noscript>
+<script id="data" type="application/json">{{data}}</script>
+<script>{{script}}</script>
+</body>
+</html>

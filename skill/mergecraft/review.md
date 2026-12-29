@@ -31,4 +31,8 @@ One useful follow-up after the project's normal review window can include new ev
 
 ## Private ledger
 
+When the Mergecraft 2.0 checkout is available, run `python mergecraft.py dashboard CURRENT --previous EARLIER -o ../queue.local.html` there. Use two comparable GitHub CLI PR exports. Keep the report private and leave masking on unless the user needs identifying details. The installer copies only these guides. If the CLI is unavailable, compare snapshots manually.
+
+Verify changes against live GitHub and the current head. An orange dot records a change between exports. A missing PR may fall outside the export window. Recheck its state before calling it merged. Inspect failed workflow runs for jobs before diagnosing a test failure.
+
 Keep one record per upstream URL. Track base, head, last review, unresolved threads, checks, conflicts, accepted-via-sync evidence, release tag and next action. Count a closed PR integrated internally separately from GitHub merges. Before any cleanup, confirm work is recoverable and removal is authorized. Keep public profile claims tied to durable links.

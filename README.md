@@ -1,18 +1,27 @@
 ![Mergecraft — From a failing test to a reviewable patch](assets/cover.svg)
 
 <p align="center"><b>Codex &nbsp; · &nbsp; Claude Code &nbsp; · &nbsp; Antigravity &nbsp; · &nbsp; T3 Code</b></p>
-<p align="center"><a href="#install">Install</a> &nbsp; / &nbsp; <a href="docs/scout.md">Repository Scout</a> &nbsp; / &nbsp; <a href="docs/compare.md">Test Comparison</a> &nbsp; / &nbsp; <a href="skill/mergecraft/prompts.md">16 prompts</a> &nbsp; / &nbsp; <a href="#selected-merged-prs">Merged PRs</a></p>
+<p align="center"><a href="#install">Install</a> &nbsp; / &nbsp; <a href="docs/dashboard.md">PR Dashboard</a> &nbsp; / &nbsp; <a href="docs/scout.md">Repository Scout</a> &nbsp; / &nbsp; <a href="docs/compare.md">Test Comparison</a> &nbsp; / &nbsp; <a href="skill/mergecraft/prompts.md">16 prompts</a> &nbsp; / &nbsp; <a href="#selected-merged-prs">Merged PRs</a></p>
 
 **Give your coding agent a bug report. Get back a failing test, a focused patch and the evidence to review it.** Mergecraft also helps you find projects that accept outside work and spot overlapping fixes before you write code.
 
 The [skill](skill/mergecraft/SKILL.md) works with any language your agent can read. The examples below span **Swift, TypeScript, Rust, Python and JavaScript**. Use the target project's own compiler, test runner and pinned dependencies.
 
-## 2.0 preview
+## Mergecraft 2.0
 
-Two local tools, one question each. Try both from the checkout with Python 3.10+ and the included synthetic data. No packages, network access or GitHub account required.
+**Which PRs need your attention today?** Open a local review queue, filter by what changed and see the next step for each patch. Try the three tools together from the checkout with Python 3.10+ and synthetic data.
+
+```sh
+python mergecraft.py dashboard --demo
+```
+
+Open `mergecraft.local.html` in a browser. Select **Changes only** to narrow twelve PRs to five. Open a row for review details, CI and a suggested next step. Everything fits in a single HTML file. No server, packages or account required.
+
+[![Mergecraft PR Dashboard with five updates, a repository sample and two test reports](assets/dashboard.png)](docs/dashboard.md)
 
 | Tool | Question | Example result |
 |---|---|---|
+| [PR Dashboard](docs/dashboard.md) | Which PRs need a fix, and which are waiting on someone else? | **3 need action** · 4 waiting · 4 merged · 1 closed |
 | [Repository Scout](docs/scout.md) | How often does a project merge outside contributions? | **8 merged** · 2 closed · 3 still open. Six different contributors landed a change. |
 | [Test Comparison](docs/compare.md) | Did the patch fix the failure or just stop running the test? | **1 fixed** · 6 passing · 0 missing. The runner exited successfully. |
 
@@ -23,12 +32,15 @@ python mergecraft.py compare examples/before.json examples/after.json --position
 
 Scout reports **80% of decided PRs** in this example. The three open PRs stay visible and outside that denominator. Test Comparison reads JUnit XML or JSON and checks runner exit codes separately. Swap the two reports to see a regression and a nonzero exit.
 
-The CLI stays in this checkout. The [installer](#install) copies only the agent guides. PR Dashboard is planned for a later preview.
+The [dashboard guide](docs/dashboard.md) covers GitHub CLI exports, comparing snapshots and adding both reports. Project names, PR numbers and titles are hidden by default. Keep your exports and reports outside the repository.
+
+The CLI stays in this checkout. The [installer](#install) copies only the agent guides.
 
 | What you want to do | What you need |
 |---|---|
 | Read guides or [copy prompts](skill/mergecraft/prompts.md) | Markdown only |
 | Install the skill or run the demo | Python 3.10+ · standard library only |
+| View a PR dashboard | A browser with JavaScript enabled · works offline |
 | Check a committed patch | Python 3.10+ and Git |
 | Measure outside contributions | Python 3.10+ and GitHub API pages · optional `gh` to fetch them |
 
@@ -169,7 +181,7 @@ The script checks that these notes are present. Review their accuracy, inspect f
 
 ## Privacy and limits
 
-The scripts have no telemetry, API client or automatic publishing. The installer is offline. The check calls local Git. The optional `gh` example contacts GitHub. Your agent and provider have their own permissions and data handling. Review the [publication checklist](skill/mergecraft/review.md#final-stop) before sharing anything.
+The scripts have no telemetry, API client or automatic publishing. The installer is offline. The check calls local Git. The optional `gh` examples contact GitHub. A dashboard built with `--details` contains real titles and can open a PR on GitHub when you follow its link. Your agent and provider have their own permissions and data handling. Review the [publication checklist](skill/mergecraft/review.md#final-stop) before sharing anything.
 
 Run `python -m unittest discover -s tests -v` for temporary-project tests. The kit tests file placement and Git evidence locally. Native agent loading depends on the client and version.
 
