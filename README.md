@@ -1,9 +1,18 @@
 ![Mergecraft — From a failing test to a reviewable patch](assets/cover.svg)
 
 <p align="center"><b>Codex &nbsp; · &nbsp; Claude Code &nbsp; · &nbsp; Antigravity &nbsp; · &nbsp; T3 Code</b></p>
-<p align="center"><a href="#install">Install</a> &nbsp; / &nbsp; <a href="skill/mergecraft/prompts.md">15 prompts</a> &nbsp; / &nbsp; <a href="#try-it">Try it</a> &nbsp; / &nbsp; <a href="#check-the-patch">Check the patch</a></p>
+<p align="center"><a href="#install">Install</a> &nbsp; / &nbsp; <a href="#try-it">Run the demo</a> &nbsp; / &nbsp; <a href="skill/mergecraft/prompts.md">16 prompts</a> &nbsp; / &nbsp; <a href="#selected-merged-prs">Merged PRs</a> &nbsp; / &nbsp; <a href="#check-the-patch">Check a patch</a></p>
 
-An agent skill and two small Python tools for contributing to open source. Find projects that review outside work, prove a bug on the current branch and bring the reviewer a patch they can verify.
+**Give your coding agent a bug report. Get back a failing test, a focused patch and the evidence to review it.** Mergecraft also helps you find projects that accept outside work and spot overlapping fixes before you write code.
+
+The [skill](skill/mergecraft/SKILL.md) works with any language your agent can read. The examples below span **Swift, TypeScript, Rust, Python and JavaScript**. Use the target project's own compiler, test runner and pinned dependencies.
+
+| What you want to do | What you need |
+|---|---|
+| Read guides or [copy prompts](skill/mergecraft/prompts.md) | Markdown only |
+| Install the skill or run the demo | Python 3.10+ · standard library only |
+| Check a committed patch | Python 3.10+ and Git |
+| Measure outside contributions | Python 3.10+ and GitHub API pages · optional `gh` to fetch them |
 
 > **A good first task**
 >
@@ -11,7 +20,7 @@ An agent skill and two small Python tools for contributing to open source. Find 
 
 ## Install
 
-Python 3.10+ and Git. No pip dependencies. The installer copies five Markdown files. It never writes to your home directory unless you explicitly select it.
+Clone the kit beside your project. The installer previews its destination and copies five Markdown files only when you pass `--apply`.
 
 ```sh
 git clone https://github.com/Mnilax/mergecraft.git
@@ -20,20 +29,58 @@ python mergecraft.py install codex --project ../my-project
 python mergecraft.py install codex --project ../my-project --apply
 ```
 
-Replace `../my-project` with an existing folder. The first command previews the destination. Use a personal workspace or an adjacent scratch project to keep agent files out of upstream PRs.
+Replace `../my-project` with an existing folder and `codex` with the target below. Use a personal workspace or an adjacent scratch project to keep agent files out of upstream PRs.
 
-| Agent | Install target | How to load |
-|---|---|---|
-| [Codex](https://developers.openai.com/codex/skills/) | `codex` | Ask for `$mergecraft` in the workspace |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `claude` | Invoke `/mergecraft` |
-| [Antigravity](https://antigravity.google/docs/skills/) | `antigravity` | Ask the agent to use Mergecraft |
-| T3 Code or another editor | `portable` | Tell your provider to read `.mergecraft/mergecraft/SKILL.md` and follow its linked guides |
+| Agent | Install target and invocation |
+|---|---|
+| [Codex](https://developers.openai.com/codex/skills/) | `codex` · Use `$mergecraft` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `claude` · Invoke `/mergecraft` |
+| [Antigravity](https://antigravity.google/docs/skills/) | `antigravity` · Ask for the skill by name |
+| T3 Code or another editor | `portable` · Point the agent at the file below |
 
-Codex and Antigravity share `.agents/skills/mergecraft`. Claude Code uses `.claude/skills/mergecraft`. T3 Code can also use its underlying agent's installation. If your client caches skills, start a new session. No automatic discovery is assumed for portable mode.
+**Portable mode** · Ask the agent to read `.mergecraft/mergecraft/SKILL.md` and follow its linked guides. T3 Code can also use its underlying agent's installation.
+
+Codex and Antigravity share `.agents/skills/mergecraft`. Claude Code uses `.claude/skills/mergecraft`. If your client caches skills, start a new session.
 
 **Update or remove** · Inspect the installed folder and keep any local edits. Move that folder aside before reinstalling. Delete only the five installed files to uninstall. Existing, modified installations are never overwritten.
 
 ## Try it
+
+**How does a score of 0 turn into 123?** Two sites link to the same story. The primary source gives it zero points. The other gives it 123. A fallback written with `or` silently swaps the score.
+
+```sh
+python examples/zero_score.py
+```
+
+```text
+Primary           Expected    Original   First try    Repaired
+Zero                     0       123 *           0           0
+Missing key            123         123         123         123
+Explicit null          123         123      None *         123
+Positive                 7           7           7           7
+```
+
+The asterisks mark wrong results. The first fix uses a dictionary default. That saves zero but misses an explicit null. The final version fills only missing or null scores. This [standalone example](examples/zero_score.py) uses synthetic data inspired by [Horizon #396](https://github.com/Thysrael/Horizon/pull/396). It runs offline.
+
+**Try this with your agent**
+
+> Read the three implementations. Predict which inputs will fail before running the demo. Explain why the first fix looks correct if you only test zero. Suggest one more control and show the expected result.
+
+## Selected merged PRs
+
+A few of [my contributions](https://github.com/Mnilax) that shaped this workflow. Each link opens the original PR with its test evidence.
+
+| Project | Language | What to look for |
+|---|---|---|
+| [Telegram #4115](https://github.com/TelegramMessenger/telegram-macos/pull/4115) | Swift | Compare 648 inputs before and after a math layout refactor. Line breaks and dimensions stayed identical. |
+| [T3 Code #64864](https://github.com/pingdotgg/t3code/pull/64864) | TypeScript | Preview `go.mod` as text when Windows labels it as video. Keep the MPEG type for `clip.mod`. |
+| [Google VROOOM #52](https://github.com/google/vrooom/pull/52) | Rust | Check integer cube map corners against Mesa. Correct results went from 12/16 to 16/16. |
+| [Babylon.js #19550](https://github.com/BabylonJS/Babylon.js/pull/19550) | TypeScript | Release each of five shared rendering passes exactly once, with zero cameras or two. |
+| [GitHub Awesome Copilot #4339](https://github.com/github/awesome-copilot/pull/4339) | JavaScript | Read a generated skill back from YAML. Colons, hashes and line breaks must survive. |
+| [RAGFlow #20686](https://github.com/infiniflow/ragflow/pull/20686) | TypeScript | Preserve a JSON field named `__proto__` in nested records and arrays during export. |
+| [Horizon #396](https://github.com/Thysrael/Horizon/pull/396) | Python | Reverse the two sources. The primary story must keep its zero score in either order. |
+
+## Choose a task
 
 | Phase | Ask the agent | Output |
 |---|---|---|
@@ -48,7 +95,7 @@ Codex and Antigravity share `.agents/skills/mergecraft`. Claude Code uses `.clau
 
 A rendering pipeline accepts A and B. The next request passes A, B and C with duplicate filtering enabled. The registered cameras include C, yet C renders without the effect.
 
-1. Count effects on each camera, not just entries in the registry.
+1. Count effects on each camera as well as entries in the registry.
 2. Removing the first duplicate shifts the array. The next removal drops C.
 3. Build a separate list of attachments while registering cameras.
 4. Verify one effect each, an untouched caller array and intentional repeats when filtering is off.
@@ -64,7 +111,15 @@ Optional. Use an existing GitHub CLI session and a public repository. Replace th
 gh api --paginate --slurp "repos/OWNER/PROJECT/issues?state=closed&since=2026-01-01T00:00:00Z&per_page=100" | python scout.py --since 2026-01-01
 ```
 
-The issues endpoint filters by last update. Use the same UTC date twice so the script also filters by actual merge date. It reports merged PRs in the sample, distinct likely outside authors and concentration. GitHub associations are approximate. Inspect roles and automation manually. The result is not an acceptance rate.
+The issues endpoint filters by last update. Use the same UTC date twice so the script also filters by actual merge date. GitHub associations are approximate. Inspect roles and automation manually.
+
+<details>
+<summary><b>How to read a sample</b></summary>
+
+Imagine two projects with 20 likely outside merges each. One accepted 19 from the same person. The other accepted work from 14 people. Start with the second project and read a few reviews of changes like yours.
+
+Compare `distinct_likely_external_authors` and `most_merges_by_one_external_author` over the same period. Neither tells you the odds of acceptance. For that, track PRs opened in a fixed window and separate merged, closed and still pending.
+</details>
 
 ## Check the patch
 
@@ -76,7 +131,21 @@ python ../mergecraft/mergecraft.py check --base upstream/main > ../review.local.
 python ../mergecraft/mergecraft.py check --base upstream/main --notes ../review.local.json
 ```
 
-The check compares commit IDs and changed paths, runs Git's whitespace check and rejects missing notes or dirty state. If upstream moves, inspect the changes and regenerate the notes. It cannot certify test truth, detect every secret, fetch upstream or grant publication permission.
+The check compares commit IDs and changed paths, runs Git's whitespace check and rejects missing notes or dirty state. Keep the generated `base`, `head` and `paths` intact. Save the JSON as UTF-8. If upstream moves, inspect the changes and regenerate the notes.
+
+<details>
+<summary><b>What belongs in the nine evidence fields?</b></summary>
+
+| Fields | Record |
+|---|---|
+| `issue`, `scope` | Who sees the problem, how to trigger it and which behavior must stay unchanged |
+| `before`, `after` | The same command on both revisions, the failed assertion and the new result |
+| `controls`, `limitations` | A nearby case that still works, plus untested platforms or skipped checks |
+| `duplicates`, `rules` | The closest related PR, the remaining gap and applicable contribution rules |
+| `privacy` | What you inspected in the outgoing commits and any attachments |
+
+The script checks that these notes are present. Review their accuracy, inspect for secrets and confirm permission to publish separately.
+</details>
 
 ## Privacy and limits
 

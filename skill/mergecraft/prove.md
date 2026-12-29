@@ -20,6 +20,8 @@ Pin the reviewed base SHA, platform, toolchain and fixture. Use an isolated chec
 | Cache survives failed save | Fail before publish, switch scope, retry | A cleanup failure after publication leaves good data usable |
 | Rebuild touches locked output | Hold a read-only handle on identical fixture | Repair different bytes with equal length and restored timestamp |
 | Resource lifetime | Attach two consumers, remove one, dispose twice | Surviving consumer works and release happens once |
+| Delayed registration | Add a consumer and remove the previous owner in the same turn | Repeat after readiness, then check final disposal in both orders |
+| Merged records | Try a missing key, explicit null, zero and a positive value | Reverse source order while keeping the same primary record |
 | UI regression | Same input, viewport, theme, scale and build flags | Exercise keyboard, accessibility and adjacent modes |
 
 For performance, separate cold and warm runs, pin workload and settings, report repetition count, median, variability and the measured boundary. Never extrapolate a helper benchmark to the full product. For UI work compare actual before/after captures, crop private details and inspect the exported images. Follow project rules for testing the full app.
