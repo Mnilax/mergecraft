@@ -1,11 +1,29 @@
 ![Mergecraft — From a failing test to a reviewable patch](assets/cover.svg)
 
 <p align="center"><b>Codex &nbsp; · &nbsp; Claude Code &nbsp; · &nbsp; Antigravity &nbsp; · &nbsp; T3 Code</b></p>
-<p align="center"><a href="#install">Install</a> &nbsp; / &nbsp; <a href="#try-it">Run the demo</a> &nbsp; / &nbsp; <a href="skill/mergecraft/prompts.md">16 prompts</a> &nbsp; / &nbsp; <a href="#selected-merged-prs">Merged PRs</a> &nbsp; / &nbsp; <a href="#check-the-patch">Check a patch</a></p>
+<p align="center"><a href="#install">Install</a> &nbsp; / &nbsp; <a href="docs/scout.md">Repository Scout</a> &nbsp; / &nbsp; <a href="docs/compare.md">Test Comparison</a> &nbsp; / &nbsp; <a href="skill/mergecraft/prompts.md">16 prompts</a> &nbsp; / &nbsp; <a href="#selected-merged-prs">Merged PRs</a></p>
 
 **Give your coding agent a bug report. Get back a failing test, a focused patch and the evidence to review it.** Mergecraft also helps you find projects that accept outside work and spot overlapping fixes before you write code.
 
 The [skill](skill/mergecraft/SKILL.md) works with any language your agent can read. The examples below span **Swift, TypeScript, Rust, Python and JavaScript**. Use the target project's own compiler, test runner and pinned dependencies.
+
+## 2.0 preview
+
+Two local tools, one question each. Try both from the checkout with Python 3.10+ and the included synthetic data. No packages, network access or GitHub account required.
+
+| Tool | Question | Example result |
+|---|---|---|
+| [Repository Scout](docs/scout.md) | How often does a project merge outside contributions? | **8 merged** · 2 closed · 3 still open. Six different contributors landed a change. |
+| [Test Comparison](docs/compare.md) | Did the patch fix the failure or just stop running the test? | **1 fixed** · 6 passing · 0 missing. The runner exited successfully. |
+
+```sh
+python mergecraft.py scout examples/cohort.json --since 2026-03-01 --until 2026-03-31
+python mergecraft.py compare examples/before.json examples/after.json --positions
+```
+
+Scout reports **80% of decided PRs** in this example. The three open PRs stay visible and outside that denominator. Test Comparison reads JUnit XML or JSON and checks runner exit codes separately. Swap the two reports to see a regression and a nonzero exit.
+
+The CLI stays in this checkout. The [installer](#install) copies only the agent guides. PR Dashboard is planned for a later preview.
 
 | What you want to do | What you need |
 |---|---|
@@ -104,6 +122,8 @@ A reviewer can now check both the symptom and the contract in a single test.
 </details>
 
 ## Measure outside activity
+
+Use [Repository Scout](docs/scout.md) to compare projects over the same opening dates. The original `scout.py` command below is still available for a narrower question about completed merges.
 
 Optional. Use an existing GitHub CLI session and a public repository. Replace the owner, project and date. The shell pipe keeps the API response out of the working tree.
 

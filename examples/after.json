@@ -1,0 +1,11 @@
+{
+  "exit_code": 0,
+  "tests": [
+    {"suite":"score","name":"zero","status":"passed"},
+    {"suite":"score","name":"missing key","status":"passed"},
+    {"suite":"score","name":"explicit null","status":"passed"},
+    {"suite":"score","name":"positive","status":"passed"},
+    {"suite":"score","name":"negative","status":"passed"},
+    {"suite":"score","name":"both missing","status":"passed"}
+  ]
+}

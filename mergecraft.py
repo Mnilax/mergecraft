@@ -1,9 +1,12 @@
-"""Install Mergecraft or run its offline preflight. Python 3.10+."""
+"""Mergecraft - Local tools for open-source contributions. Python 3.10+."""
 import argparse
 import json
 import subprocess
 import sys
 from pathlib import Path
+
+import comparison
+import scout
 
 ROOT = Path(__file__).resolve().parent
 FILES = ("SKILL.md", "scout.md", "prove.md", "review.md", "prompts.md")
@@ -82,16 +85,21 @@ def check(base, notes):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version", action="version", version="Mergecraft 2.0.0-preview.1")
     sub = parser.add_subparsers(dest="action", required=True)
-    setup = sub.add_parser("install")
+    scout.register(sub)
+    comparison.register(sub)
+    setup = sub.add_parser("install", help="Preview or install the agent guides")
     setup.add_argument("agent", choices=TARGETS)
     setup.add_argument("--project", required=True)
     setup.add_argument("--apply", action="store_true")
-    review = sub.add_parser("check")
+    review = sub.add_parser("check", help="Check a local patch and its evidence")
     review.add_argument("--base", required=True)
     review.add_argument("--notes")
     args = parser.parse_args()
-    if args.action == "install":
+    if hasattr(args, "handler"):
+        args.handler(args)
+    elif args.action == "install":
         install(args.project, args.agent, args.apply)
     else:
         check(args.base, args.notes)
@@ -100,5 +108,7 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except (OSError, ValueError, subprocess.CalledProcessError) as error:
-        sys.exit(str(error))
+    except ValueError as error:
+        sys.exit("Invalid input." if isinstance(error, (json.JSONDecodeError, UnicodeError)) else str(error))
+    except (OSError, subprocess.CalledProcessError):
+        sys.exit("Could not complete the local file or Git operation.")
