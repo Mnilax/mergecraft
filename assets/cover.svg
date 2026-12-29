@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title">
+<title id="title">Mergecraft — An open source field kit for coding agents</title>
+<defs>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#584539"/></pattern>
+<linearGradient id="warm" x2="1" y2="1"><stop stop-color="#ffe2b4"/><stop offset="1" stop-color="#ff884d"/></linearGradient>
+</defs>
+<rect width="1200" height="360" rx="26" fill="#1b1918"/>
+<rect x="650" y="24" width="526" height="312" rx="12" fill="url(#grid)"/>
+<g font-family="monospace" font-size="16" letter-spacing="3" fill="#ffb483"><text x="64" y="75">OPEN SOURCE   /   FIELD KIT</text></g>
+<text x="58" y="197" fill="#fff3e1" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="100" letter-spacing="-5">Mergecraft</text>
+<text x="64" y="260" fill="#d2c3b9" font-family="Arial, Helvetica, sans-serif" font-size="27">From a failing test to a reviewable patch.</text>
+<g fill="none" stroke-width="14" stroke-linecap="round">
+<path stroke="#705446" d="M715 250H1099"/>
+<path stroke="url(#warm)" d="M715 250H755C842 250 788 106 882 106H920C1010 106 962 250 1050 250H1099"/>
+</g>
+<g fill="#1b1918" stroke="#ffb483" stroke-width="10"><circle cx="715" cy="250" r="19"/><circle cx="890" cy="106" r="19"/></g>
+<circle cx="1099" cy="250" r="42" fill="#ffb483"/>
+<path d="M1080 250l13 13 25-28" stroke="#231c18" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>
